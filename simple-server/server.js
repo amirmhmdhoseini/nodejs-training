@@ -1,8 +1,9 @@
+const { generateResponse } = require('./response')
 const http = require('node:http')
 
 const server = http.createServer( (req, res) => {
     res.writeHead(200, {'content-type' : 'text/plain'})
-    res.end("A simple server is runnig using NodeJs")
+    res.end(generateResponse())
 })
 
 const PORT = 3000
