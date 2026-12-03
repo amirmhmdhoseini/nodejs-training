@@ -1,14 +1,22 @@
 const http = require('http')
 const fs = require('node:fs')
+const url = require('url')
 
 const server = http.createServer( (req, res) => {
     res.writeHead(200, {'content-type' : 'text/html'})
     
-    fs.readFile ( './index.html', (err, data) => {
-        if (err){
+    let html;
+    const parsedurl = url.parse(req.url)
+    if (parsedurl.pathname === '/contact'){
+        html = './contact.html'
+    }
+    else{
+        html = './index.html'
+    }
+    fs.readFile (html, (err, data) => {
+        if (err) {
             return
-        }
-        else{
+        } else {
             res.end(data)
         }
     })
