@@ -1,0 +1,16 @@
+{
+  "name": "fs-csv",
+  "version": "1.0.0",
+  "description": "some training with file system",
+  "license": "ISC",
+  "author": "amirmhmd",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "papaparse": "^5.7.1"
+  }
+}
